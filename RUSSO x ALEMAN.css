@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensi By RUSSO x ALEMAN</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff0000;
+            --secondary-color: #000000;
+            --accent-color: #cc0000;
+            --background-color: #0a0a0a;
+            --card-color: #1a1a1a;
+            --text-color: #ffffff;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('https://z-cdn-media.chatglm.cn/files/99287277-3fdc-4fc0-850e-4fac84e98252_WhatsApp%20Image%202025-11-24%20at%2010.50.15%20PM.jpeg?auth_key=1864046603-7859be29602d43158f6bac67064346f9-0-9a2cd8eef0795291d36c0b7d93db4f35');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1;
+        }
+        
+        .auth-card {
+            background-color: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            z-index: 2;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .form-control {
+            background-color: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: var(--text-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(10, 10, 10, 0.9);
+            border-color: var(--primary-color);
+            color: var(--text-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 0, 0, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .notification.error {
+            background-color: #e74c3c;
+        }
+        
+        /* Estilos para la página de sensibilidades */
+        .sensi-container {
+            display: none;
+            background-color: var(--background-color);
+            min-height: 100vh;
+        }
+        
+        .sensi-header {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.8), rgba(204, 0, 0, 0.8));
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sensi-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://z-cdn-media.chatglm.cn/files/99287277-3fdc-4fc0-850e-4fac84e98252_WhatsApp%20Image%202025-11-24%20at%2010.50.15%20PM.jpeg?auth_key=1864046603-7859be29602d43158f6bac67064346f9-0-9a2cd8eef0795291d36c0b7d93db4f35');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: 0;
+        }
+        
+        .sensi-header-content {
+            position: relative;
+            z-index: 1;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo-sensi {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            color: #ffffff;
+            background-color: rgba(255, 0, 0, 0.7);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .logo-image {
+            width: 80px;
+            height: 80px;
+            margin-left: 15px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .main-container {
+            padding: 30px 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background-color: var(--card-color);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-select {
+            background-color: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: var(--text-color);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .sensitivity-result {
+            display: none;
+            background-color: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .sensitivity-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .sensitivity-value {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .footer {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .social-icons {
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Autenticación -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="logo">
+                Sensi By RUSSO x ALEMAN
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Iniciar Sesión</div>
+                <div class="auth-tab" data-tab="register">Registrarse</div>
+            </div>
+            
+            <!-- Formulario de Login -->
+            <form class="auth-form active" id="loginForm">
+                <div class="mb-3">
+                    <label for="loginUsername" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="loginUsername" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="loginPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+            
+            <!-- Formulario de Registro -->
+            <form class="auth-form" id="registerForm">
+                <div class="mb-3">
+                    <label for="registerUsername" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="registerUsername" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="registerPassword" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="registerPassword" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="registerKey" class="form-label">Clave de Registro</label>
+                    <input type="text" class="form-control" id="registerKey" required>
+                    <div class="form-text">Solicita la clave de registro al administrador</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </form>
+            
+            <div class="text-center mt-3">
+                <button class="btn btn-secondary" id="contactAdminBtn">
+                    <i class="fab fa-whatsapp"></i> Solicitar Clave al Admin
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pantalla de Sensibilidades -->
+    <div class="sensi-container" id="sensiContainer">
+        <div class="sensi-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">Usuario</span>
+            </div>
+            
+            <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+            
+            <div class="sensi-header-content">
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="logo-sensi">
+                        Sensi By RUSSO x ALEMAN
+                    </div>
+                    <img src="https://z-cdn-media.chatglm.cn/files/99287277-3fdc-4fc0-850e-4fac84e98252_WhatsApp%20Image%202025-11-24%20at%2010.50.15%20PM.jpeg?auth_key=1864046603-7859be29602d43158f6bac67064346f9-0-9a2cd8eef0795291d36c0b7d93db4f35" alt="RUSSO x ALEMAN" class="logo-image">
+                </div>
+                <p style="background-color: rgba(0, 0, 0, 0.7); display: inline-block; padding: 5px 15px; border-radius: 20px; margin-top: 10px;">
+                    Genera configuraciones de sensibilidad optimizadas para Free Fire
+                </p>
+            </div>
+        </div>
+        
+        <div class="main-container">
+            <div class="card">
+                <h3 class="mb-4">Selecciona tu dispositivo</h3>
+                
+                <div class="mb-3">
+                    <label for="brandSelect" class="form-label">Marca</label>
+                    <select class="form-select" id="brandSelect">
+                        <option value="" selected disabled>Selecciona una marca</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="apple">Apple</option>
+                        <option value="xiaomi">Xiaomi</option>
+                        <option value="oneplus">OnePlus</option>
+                        <option value="oppo">Oppo</option>
+                        <option value="vivo">Vivo</option>
+                        <option value="realme">Realme</option>
+                        <option value="huawei">Huawei</option>
+                        <option value="other">Otra marca</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="modelSelect" class="form-label">Modelo</label>
+                    <select class="form-select" id="modelSelect" disabled>
+                        <option value="" selected disabled>Primero selecciona una marca</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="dpiInput" class="form-label">DPI de tu dispositivo (opcional)</label>
+                    <input type="number" class="form-control" id="dpiInput" placeholder="Ej: 480" min="200" max="1000">
+                    <div class="form-text">Si no conoces tu DPI, podemos generar sensibilidades sin este valor</div>
+                </div>
+                
+                <div class="d-flex justify-content-center">
+                    <button class="btn btn-primary" id="generateWithDPI">
+                        <i class="fas fa-magic"></i> Generar con DPI
+                    </button>
+                    <button class="btn btn-primary" id="generateWithoutDPI">
+                        <i class="fas fa-cog"></i> Generar sin DPI
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sensitivity-result" id="sensitivityResult">
+                <div class="tabs">
+                    <div class="tab active" data-tab="low">Baja Sensibilidad</div>
+                    <div class="tab" data-tab="medium">Media Sensibilidad</div>
+                    <div class="tab" data-tab="high">Alta Sensibilidad</div>
+                </div>
+                
+                <div class="tab-content active" id="low">
+                    <h4 class="mb-3">Configuración de Baja Sensibilidad</h4>
+                    <p>Ideal para jugadores que prefieren precisión y control en movimientos lentos.</p>
+                    <div class="sensitivity-list">
+                        <!-- Los valores se generarán dinámicamente -->
+                    </div>
+                    <button class="btn btn-primary mt-3 copy-config" data-sensitivity="low">
+                        <i class="fas fa-copy"></i> Copiar Configuración
+                    </button>
+                </div>
+                
+                <div class="tab-content" id="medium">
+                    <h4 class="mb-3">Configuración de Media Sensibilidad</h4>
+                    <p>Equilibrio entre velocidad y precisión para juego versátil.</p>
+                    <div class="sensitivity-list">
+                        <!-- Los valores se generarán dinámicamente -->
+                    </div>
+                    <button class="btn btn-primary mt-3 copy-config" data-sensitivity="medium">
+                        <i class="fas fa-copy"></i> Copiar Configuración
+                    </button>
+                </div>
+                
+                <div class="tab-content" id="high">
+                    <h4 class="mb-3">Configuración de Alta Sensibilidad</h4>
+                    <p>Perfecta para reacciones rápidas y movimientos amplios.</p>
+                    <div class="sensitivity-list">
+                        <!-- Los valores se generarán dinámicamente -->
+                    </div>
+                    <button class="btn btn-primary mt-3 copy-config" data-sensitivity="high">
+                        <i class="fas fa-copy"></i> Copiar Configuración
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="mb-3">Cómo usar estas sensibilidades</h3>
+                <ol>
+                    <li>Abre Free Fire en tu dispositivo</li>
+                    <li>Ve a Configuración > Controles</li>
+                    <li>Ajusta cada valor de sensibilidad según la configuración generada</li>
+                    <li>Prueba en el campo de entrenamiento para ajustar según tu preferencia</li>
+                </ol>
+                
+                <div class="mt-4">
+                    <h4>Consejos adicionales</h4>
+                    <ul>
+                        <li>Usa la configuración de baja sensibilidad para apuntar con precisión a larga distancia</li>
+                        <li>La configuración de alta sensibilidad es ideal para combates cercanos</li>
+                        <li>Puedes ajustar individualmente cada valor según tu estilo de juego</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Sensi By RUSSO x ALEMAN - Todos los derechos reservados</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationText">Operación exitosa</span>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Base de datos de dispositivos y sus sensibilidades
+        const deviceDatabase = {
+            samsung: {
+                models: {
+                    "Samsung Galaxy S25 Ultra": { baseSensitivity: 165, dpi: 480 },
+                    "Samsung Galaxy S24 Ultra": { baseSensitivity: 160, dpi: 480 },
+                    "Samsung Galaxy S23 Ultra": { baseSensitivity: 155, dpi: 480 },
+                    "Samsung Galaxy S22 Ultra": { baseSensitivity: 150, dpi: 480 },
+                    "Samsung Galaxy S21 Ultra": { baseSensitivity: 145, dpi: 480 },
+                    "Samsung Galaxy Tab S8": { baseSensitivity: 140, dpi: 320 },
+                    "Samsung Galaxy A54": { baseSensitivity: 140, dpi: 400 },
+                    "Samsung Galaxy A34": { baseSensitivity: 135, dpi: 400 }
+                }
+            },
+            apple: {
+                models: {
+                    "iPhone 16 Plus": { baseSensitivity: 170, dpi: 460 },
+                    "iPhone 16 Pro Max": { baseSensitivity: 175, dpi: 460 },
+                    "iPhone 15 Pro Max": { baseSensitivity: 170, dpi: 460 },
+                    "iPhone 15 Plus": { baseSensitivity: 165, dpi: 460 },
+                    "iPhone 14 Pro Max": { baseSensitivity: 165, dpi: 460 },
+                    "iPhone 13 Pro Max": { baseSensitivity: 160, dpi: 460 },
+                    "iPhone 12 Pro Max": { baseSensitivity: 155, dpi: 460 },
+                    "iPad Pro 12.9": { baseSensitivity: 150, dpi: 264 }
+                }
+            },
+            xiaomi: {
+                models: {
+                    "Xiaomi 13 Ultra": { baseSensitivity: 160, dpi: 480 },
+                    "Xiaomi 13 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Xiaomi 12 Pro": { baseSensitivity: 150, dpi: 480 },
+                    "Xiaomi 12S Ultra": { baseSensitivity: 155, dpi: 480 },
+                    "Redmi K60 Pro": { baseSensitivity: 150, dpi: 480 },
+                    "Redmi Note 12 Pro+": { baseSensitivity: 145, dpi: 400 },
+                    "POCO F5 Pro": { baseSensitivity: 150, dpi: 480 },
+                    "POCO X5 Pro": { baseSensitivity: 145, dpi: 400 }
+                }
+            },
+            oneplus: {
+                models: {
+                    "OnePlus 12": { baseSensitivity: 165, dpi: 480 },
+                    "OnePlus 11": { baseSensitivity: 160, dpi: 480 },
+                    "OnePlus 10 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "OnePlus 9 Pro": { baseSensitivity: 150, dpi: 480 },
+                    "OnePlus Ace 2": { baseSensitivity: 155, dpi: 480 },
+                    "OnePlus Nord 3": { baseSensitivity: 150, dpi: 400 }
+                }
+            },
+            oppo: {
+                models: {
+                    "Oppo Find X6 Pro": { baseSensitivity: 160, dpi: 480 },
+                    "Oppo Find X5 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Oppo Reno 10 Pro+": { baseSensitivity: 150, dpi: 400 },
+                    "Oppo Reno 9 Pro+": { baseSensitivity: 145, dpi: 400 },
+                    "Oppo A98": { baseSensitivity: 140, dpi: 400 }
+                }
+            },
+            vivo: {
+                models: {
+                    "Vivo X90 Pro+": { baseSensitivity: 160, dpi: 480 },
+                    "Vivo X80 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Vivo iQOO 11": { baseSensitivity: 155, dpi: 480 },
+                    "Vivo iQOO 10": { baseSensitivity: 150, dpi: 480 },
+                    "Vivo V27 Pro": { baseSensitivity: 145, dpi: 400 }
+                }
+            },
+            realme: {
+                models: {
+                    "Realme GT 5 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Realme GT 3": { baseSensitivity: 150, dpi: 480 },
+                    "Realme 11 Pro+": { baseSensitivity: 145, dpi: 400 },
+                    "Realme 10 Pro+": { baseSensitivity: 140, dpi: 400 },
+                    "Realme GT Neo 5": { baseSensitivity: 150, dpi: 480 }
+                }
+            },
+            huawei: {
+                models: {
+                    "Huawei P60 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Huawei P50 Pro": { baseSensitivity: 150, dpi: 480 },
+                    "Huawei Mate 50 Pro": { baseSensitivity: 155, dpi: 480 },
+                    "Huawei Nova 11 Pro": { baseSensitivity: 145, dpi: 400 }
+                }
+            },
+            other: {
+                models: {
+                    "Genérico Alto Rendimiento": { baseSensitivity: 160, dpi: 480 },
+                    "Genérico Rendimiento Medio": { baseSensitivity: 150, dpi: 400 },
+                    "Genérico Bajo Rendimiento": { baseSensitivity: 140, dpi: 320 }
+                }
+            }
+        };
+        
+        // Variables globales
+        let currentUser = null;
+        let registrationKeys = [];
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar datos del localStorage
+            loadUserData();
+            
+            // Verificar si ya hay una sesión activa
+            checkActiveSession();
+            
+            // Configurar eventos
+            setupAuthEvents();
+            setupSensiEvents();
+        });
+        
+        // Cargar datos del localStorage
+        function loadUserData() {
+            const savedUsers = localStorage.getItem('sensiUsers');
+            if (savedUsers) {
+                // Los usuarios se guardan en formato JSON
+                // No necesitamos parsearlos aquí, solo verificar si existen
+            }
+            
+            const savedKeys = localStorage.getItem('registrationKeys');
+            if (savedKeys) {
+                registrationKeys = JSON.parse(savedKeys);
+            }
+        }
+        
+        // Verificar si hay una sesión activa
+        function checkActiveSession() {
+            const activeUser = localStorage.getItem('activeUser');
+            if (activeUser) {
+                currentUser = JSON.parse(activeUser);
+                showSensiPage();
+            }
+        }
+        
+        // Configurar eventos de autenticación
+        function setupAuthEvents() {
+            // Tabs de autenticación
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Cambiar tab activo
+                    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Cambiar formulario activo
+                    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+                    document.getElementById(tabName + 'Form').classList.add('active');
+                });
+            });
+            
+            // Formulario de login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // Formulario de registro
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                register();
+            });
+            
+            // Botón de contacto con admin (WhatsApp)
+            document.getElementById('contactAdminBtn').addEventListener('click', function() {
+                // Reemplaza este número con tu número de WhatsApp (formato internacional sin +)
+                const adminPhoneNumber = "5491112345678"; // Cambia esto por tu número real
+                const message = "Hola, necesito una clave de registro para Sensi By RUSSO x ALEMAN";
+                const whatsappUrl = `https://wa.me/${adminPhoneNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // Botón de logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                logout();
+            });
+        }
+        
+        // Configurar eventos de la página de sensibilidades
+        function setupSensiEvents() {
+            // Selector de marca
+            document.getElementById('brandSelect').addEventListener('change', function() {
+                const selectedBrand = this.value;
+                
+                // Limpiar el selector de modelos
+                const modelSelect = document.getElementById('modelSelect');
+                modelSelect.innerHTML = '<option value="" selected disabled>Selecciona un modelo</option>';
+                
+                if (selectedBrand && deviceDatabase[selectedBrand]) {
+                    modelSelect.disabled = false;
+                    
+                    // Llenar con los modelos de la marca seleccionada
+                    for (const model in deviceDatabase[selectedBrand].models) {
+                        const option = document.createElement('option');
+                        option.value = model;
+                        option.textContent = model;
+                        modelSelect.appendChild(option);
+                    }
+                } else {
+                    modelSelect.disabled = true;
+                }
+            });
+            
+            // Selector de modelo
+            document.getElementById('modelSelect').addEventListener('change', function() {
+                const selectedBrand = document.getElementById('brandSelect').value;
+                const selectedModel = this.value;
+                
+                if (selectedBrand && selectedModel && deviceDatabase[selectedBrand].models[selectedModel]) {
+                    document.getElementById('dpiInput').value = deviceDatabase[selectedBrand].models[selectedModel].dpi;
+                }
+            });
+            
+            // Botones de generar sensibilidades
+            document.getElementById('generateWithDPI').addEventListener('click', function() {
+                generateSensitivities(true);
+            });
+            
+            document.getElementById('generateWithoutDPI').addEventListener('click', function() {
+                generateSensitivities(false);
+            });
+            
+            // Pestañas de sensibilidades
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Quitar la clase active de todas las pestañas y contenidos
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Añadir la clase active a la pestaña seleccionada y su contenido
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Botones de copiar configuración
+            document.querySelectorAll('.copy-config').forEach(button => {
+                button.addEventListener('click', function() {
+                    const sensitivityType = this.getAttribute('data-sensitivity');
+                    const tabContent = document.getElementById(sensitivityType);
+                    const sensitivityItems = tabContent.querySelectorAll('.sensitivity-item');
+                    
+                    let configText = `Configuración de Sensibilidad ${sensitivityType === 'low' ? 'Baja' : sensitivityType === 'medium' ? 'Media' : 'Alta'} para Free Fire - Sensi By RUSSO x ALEMAN:\n\n`;
+                    
+                    sensitivityItems.forEach(item => {
+                        const name = item.querySelector('span:first-child').textContent;
+                        const value = item.querySelector('.sensitivity-value').textContent;
+                        configText += `${name}: ${value}\n`;
+                    });
+                    
+                    // Copiar al portapapeles
+                    navigator.clipboard.writeText(configText)
+                        .then(() => {
+                            showNotification('Configuración copiada al portapapeles');
+                        })
+                        .catch(err => {
+                            console.error('Error al copiar al portapapeles:', err);
+                            showNotification('Error al copiar la configuración', 'error');
+                        });
+                });
+            });
+        }
+        
+        // Función de login
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Obtener usuarios del localStorage
+            const users = JSON.parse(localStorage.getItem('sensiUsers') || '{}');
+            
+            // Verificar si el usuario existe y la contraseña es correcta
+            if (users[username] && users[username].password === password) {
+                currentUser = {
+                    username: username,
+                    name: users[username].name || username
+                };
+                
+                // Guardar sesión activa
+                localStorage.setItem('activeUser', JSON.stringify(currentUser));
+                
+                // Mostrar página de sensibilidades
+                showSensiPage();
+                
+                showNotification('Inicio de sesión exitoso');
+            } else {
+                showNotification('Usuario o contraseña incorrectos', 'error');
+            }
+        }
+        
+        // Función de registro
+        function register() {
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const key = document.getElementById('registerKey').value;
+            
+            // Verificar si la clave de registro es válida
+            if (!registrationKeys.includes(key)) {
+                showNotification('Clave de registro inválida', 'error');
+                return;
+            }
+            
+            // Obtener usuarios del localStorage
+            const users = JSON.parse(localStorage.getItem('sensiUsers') || '{}');
+            
+            // Verificar si el usuario ya existe
+            if (users[username]) {
+                showNotification('El nombre de usuario ya está en uso', 'error');
+                return;
+            }
+            
+            // Registrar nuevo usuario
+            users[username] = {
+                name: username, // Usamos el username como nombre ya que no hay campo de nombre
+                password: password
+            };
+            
+            // Guardar usuarios en localStorage
+            localStorage.setItem('sensiUsers', JSON.stringify(users));
+            
+            // Eliminar la clave de registro usada
+            registrationKeys = registrationKeys.filter(k => k !== key);
+            localStorage.setItem('registrationKeys', JSON.stringify(registrationKeys));
+            
+            // Limpiar formulario
+            document.getElementById('registerForm').reset();
+            
+            // Cambiar a la pestaña de login
+            document.querySelector('.auth-tab[data-tab="login"]').click();
+            
+            showNotification('Registro exitoso. Ahora puedes iniciar sesión');
+        }
+        
+        // Generar clave de registro (función para admin)
+        function generateRegistrationKey() {
+            // Generar una clave aleatoria
+            const key = 'RUSSOxALEMAN-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+            
+            // Añadir a la lista de claves
+            registrationKeys.push(key);
+            localStorage.setItem('registrationKeys', JSON.stringify(registrationKeys));
+            
+            // Mostrar la clave
+            showNotification('Clave de registro generada: ' + key);
+        }
+        
+        // Cerrar sesión
+        function logout() {
+            localStorage.removeItem('activeUser');
+            currentUser = null;
+            
+            // Ocultar página de sensibilidades y mostrar autenticación
+            document.getElementById('sensiContainer').style.display = 'none';
+            document.getElementById('authContainer').style.display = 'flex';
+            
+            showNotification('Sesión cerrada correctamente');
+        }
+        
+        // Mostrar página de sensibilidades
+        function showSensiPage() {
+            // Ocultar autenticación y mostrar sensibilidades
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('sensiContainer').style.display = 'block';
+            
+            // Actualizar información del usuario
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+        }
+        
+        // Generar sensibilidades
+        function generateSensitivities(useDPI) {
+            const selectedBrand = document.getElementById('brandSelect').value;
+            const selectedModel = document.getElementById('modelSelect').value;
+            
+            if (!selectedBrand || !selectedModel) {
+                showNotification('Por favor, selecciona una marca y un modelo', 'error');
+                return;
+            }
+            
+            const deviceData = deviceDatabase[selectedBrand].models[selectedModel];
+            let baseSensitivity = deviceData.baseSensitivity;
+            
+            // Si se usa DPI, ajustar la sensibilidad base
+            if (useDPI && document.getElementById('dpiInput').value) {
+                const userDPI = parseInt(document.getElementById('dpiInput').value);
+                const deviceDPI = deviceData.dpi;
+                const dpiRatio = userDPI / deviceDPI;
+                baseSensitivity = Math.round(baseSensitivity * dpiRatio);
+            }
+            
+            // Generar sensibilidades para diferentes estilos
+            const sensitivities = {
+                low: {
+                    "General": Math.round(baseSensitivity * 0.6),
+                    "Mira de Punto Rojo": Math.round(baseSensitivity * 0.3),
+                    "Mira 2X": Math.round(baseSensitivity * 0.5),
+                    "Mira 4X": Math.round(baseSensitivity * 0.4),
+                    "Mira de Francotirador": Math.round(baseSensitivity * 0.3),
+                    "Visión Libre": Math.round(baseSensitivity * 0.6)
+                },
+                medium: {
+                    "General": Math.round(baseSensitivity * 0.8),
+                    "Mira de Punto Rojo": Math.round(baseSensitivity * 0.5),
+                    "Mira 2X": Math.round(baseSensitivity * 0.7),
+                    "Mira 4X": Math.round(baseSensitivity * 0.6),
+                    "Mira de Francotirador": Math.round(baseSensitivity * 0.5),
+                    "Visión Libre": Math.round(baseSensitivity * 0.8)
+                },
+                high: {
+                    "General": Math.round(baseSensitivity * 1.0),
+                    "Mira de Punto Rojo": Math.round(baseSensitivity * 0.7),
+                    "Mira 2X": Math.round(baseSensitivity * 0.9),
+                    "Mira 4X": Math.round(baseSensitivity * 0.8),
+                    "Mira de Francotirador": Math.round(baseSensitivity * 0.7),
+                    "Visión Libre": Math.round(baseSensitivity * 1.0)
+                }
+            };
+            
+            // Mostrar los resultados
+            displaySensitivities(sensitivities);
+            
+            // Mostrar notificación
+            showNotification('Sensibilidades generadas con éxito');
+        }
+        
+        // Mostrar las sensibilidades en la interfaz
+        function displaySensitivities(sensitivities) {
+            // Mostrar el contenedor de resultados
+            document.getElementById('sensitivityResult').style.display = 'block';
+            
+            // Actualizar cada pestaña con sus sensibilidades correspondientes
+            for (const [level, values] of Object.entries(sensitivities)) {
+                const tabContent = document.getElementById(level);
+                const sensitivityList = tabContent.querySelector('.sensitivity-list');
+                
+                // Limpiar la lista anterior
+                sensitivityList.innerHTML = '';
+                
+                // Añadir cada valor de sensibilidad
+                for (const [name, value] of Object.entries(values)) {
+                    const item = document.createElement('div');
+                    item.className = 'sensitivity-item';
+                    item.innerHTML = `
+                        <span>${name}</span>
+                        <span class="sensitivity-value">${value}</span>
+                    `;
+                    sensitivityList.appendChild(item);
+                }
+            }
+        }
+        
+        // Mostrar notificación
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === 'error') {
+                notification.classList.add('error');
+            }
+            
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
